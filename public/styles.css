@@ -685,3 +685,23 @@ form.card-form {
 @media (max-width: 360px) { .brand-text { display: none; } }
 .split > *, .section-head > *, .about-grid > *, .contact-grid > *, .hero-inner > * { min-width: 0; }
 h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
+
+/* ---------- v3 : symbole ∞ bien visible ---------- */
+.inf {
+  display: inline-block; font-size: 1.55em; line-height: 0.6; font-weight: 800;
+  vertical-align: -0.1em; margin: 0 0.04em; color: inherit;
+}
+.brand-text .inf { font-size: 1.7em; vertical-align: -0.16em; color: #d62fb4; }
+.site-footer .brand-text .inf { color: var(--pink); }
+h1 .inf, h2 .inf { font-size: 1.25em; vertical-align: -0.06em; }
+.footer-word .inf { color: var(--pink); font-size: 1.15em; }
+.badge-big .inf { color: var(--pink); font-size: 1.25em; }
+.m8-card::after { content: "∞"; }
+.word-card .word .inf { font-size: 1.2em; }
+.emp-steps { grid-template-columns: repeat(3, 1fr); margin-bottom: 24px; }
+.emp-steps .step:nth-child(3) { border-right: 0; }
+@media (max-width: 900px) { .emp-steps { grid-template-columns: 1fr; } .emp-steps .step { border-right: 0; border-bottom: var(--border); } .emp-steps .step:last-child { border-bottom: 0; } }
+@media (min-width: 901px) and (max-width: 1080px) {
+  .emp-steps .step { border-bottom: 0; }
+  .emp-steps .step:nth-child(2) { border-right: var(--border); }
+}

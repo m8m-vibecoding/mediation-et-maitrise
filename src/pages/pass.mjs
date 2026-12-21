@@ -64,7 +64,7 @@ export function pass(t, lang) {
           <article class="view reveal">
             <div class="view-label"><span class="tag">${P.views.public.tag}</span><h3>${P.views.public.title}</h3><p>${P.views.public.desc}</p></div>
             <div class="mock" aria-hidden="true">
-              <div class="mock-bar"><i></i><i></i><i></i><span>m8pass / ${P.demo.slug}</span></div>
+              <div class="mock-bar"><i></i><i></i><i></i><span>talent-id / ${P.demo.slug}</span></div>
               <div class="mock-body">
                 <div class="mock-profile">
                   <div class="m8-avatar">${P.demo.name.split(" ").map((w) => w[0]).join("")}</div>
@@ -106,6 +106,18 @@ export function pass(t, lang) {
           <p class="lead" style="margin-bottom:28px">${P.card.lead}</p>
           <ul class="pill-list">${P.card.uses.map((x) => `<li>${x}</li>`).join("")}</ul>
         </div>
+      </div>
+    </section>
+
+    <!-- EMPLOYEURS -->
+    <section class="section bg-paper" id="employeurs">
+      <div class="wrap">
+        ${head(P.employers)}
+        <div class="steps emp-steps reveal">
+          ${P.employers.steps.map((s, i) => `<div class="step"><div class="step-num">${i + 1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("")}
+        </div>
+        <div class="funding reveal"><div class="funding-ico" aria-hidden="true">€</div><p>${P.employers.note}</p></div>
+        <p style="margin-top:24px"><a class="btn btn-dark" href="${contact(4)}">${P.employers.cta} <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
     </section>
 

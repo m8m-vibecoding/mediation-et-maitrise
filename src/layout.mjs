@@ -10,10 +10,14 @@ const brand = (t, lang, footer = false) => `
   <a class="brand" href="${href(lang)}" aria-label="${t.common.brandAria}">
     <span class="brand-mark" aria-hidden="true">M8M</span>
     <span class="brand-text">
-      <strong>Médiation <span class="inf">∞</span> Maîtrise</strong>
+      <strong>Médiation ∞ Maîtrise</strong>
       <small>${t.common.brandSub}</small>
     </span>
   </a>`;
+
+// Agrandit le symbole ∞ dans le texte visible, sans toucher aux attributs
+const bigInfinity = (html) =>
+  html.split(/(<[^>]+>)/).map((part) => (part.startsWith("<") ? part : part.replace(/∞/g, '<span class="inf">∞</span>'))).join("");
 
 export function layout({ t, lang, slug, title, description, body, noindex = false }) {
   const alternates = LANGS.map(
@@ -26,7 +30,7 @@ export function layout({ t, lang, slug, title, description, body, noindex = fals
       `<a href="${href(l, slug)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`
   ).join("");
 
-  return `<!doctype html>
+  const page = `<!doctype html>
 <html lang="${t.common.htmlLang}">
 <head>
   <meta charset="utf-8" />
@@ -58,7 +62,7 @@ export function layout({ t, lang, slug, title, description, body, noindex = fals
       <nav aria-label="${t.common.navAria}">
         <ul class="nav-links" id="nav-links">
           <li><a href="${h("parcours")}">${n.parcours}</a></li>
-          <li><a href="${href(lang, "m8-pass")}">${n.pass}</a></li>
+          <li><a href="${href(lang, "talent-id")}">${n.pass}</a></li>
           <li><a href="${h("tarifs")}">${n.tarifs}</a></li>
           <li><a href="${h("a-propos")}">${n.about}</a></li>
           <li><a href="${h("soutenir")}">${n.support}</a></li>
@@ -98,7 +102,7 @@ ${body}
           <h4>${t.common.footer.offer}</h4>
           <ul>
             <li><a href="${h("parcours")}">${n.parcours}</a></li>
-            <li><a href="${href(lang, "m8-pass")}">${n.pass}</a></li>
+            <li><a href="${href(lang, "talent-id")}">${n.pass}</a></li>
             <li><a href="${h("tarifs")}">${n.tarifs}</a></li>
             <li><a href="${h("partenaires")}">${t.common.footer.partners}</a></li>
           </ul>
@@ -112,7 +116,7 @@ ${body}
           </ul>
         </div>
       </div>
-      <div class="footer-word" aria-hidden="true">Médiation <span>∞</span> Maîtrise</div>
+      <div class="footer-word" aria-hidden="true">Médiation ∞ Maîtrise</div>
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> M8M ASBL — Médiation ∞ Maîtrise. ${t.common.footer.status}</span>
         <span>${t.common.footer.m8m}</span>
@@ -124,4 +128,6 @@ ${body}
 </body>
 </html>
 `;
+  const i = page.indexOf("<body>");
+  return page.slice(0, i) + bigInfinity(page.slice(i));
 }

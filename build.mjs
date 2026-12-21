@@ -27,7 +27,7 @@ copyDir("public", OUT);
 
 const pages = [
   { slug: "", render: home, meta: (t) => t.home.meta },
-  { slug: "m8-pass", render: pass, meta: (t) => t.pass.meta },
+  { slug: "talent-id", render: pass, meta: (t) => t.pass.meta },
   { slug: "mentions-legales", render: legal, meta: (t) => t.legal.meta, noindex: true },
 ];
 

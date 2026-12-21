@@ -44,7 +44,7 @@ export function home(t, lang) {
           <p class="lead">${H.hero.lead}</p>
           <div class="hero-actions">
             <a class="btn btn-dark" href="#parcours">${H.hero.cta1} <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn" href="${href(lang, "m8-pass")}">${H.hero.cta2}</a>
+            <a class="btn" href="${href(lang, "talent-id")}">${H.hero.cta2}</a>
           </div>
           <div class="hero-meta">${H.hero.tags.map((x) => `<span class="tag">${x}</span>`).join("")}</div>
         </div>
@@ -84,7 +84,7 @@ export function home(t, lang) {
           </article>
         </div>
         <div class="m8m-note reveal">
-          <div class="badge-big" aria-hidden="true">M<span>∞</span>M</div>
+          <div class="badge-big" aria-hidden="true">M∞M</div>
           <p>${H.name.note}</p>
         </div>
       </div>
@@ -149,7 +149,7 @@ export function home(t, lang) {
             <div class="price">${H.pricing.p2.price}</div>
             <p>${H.pricing.p2.desc}</p>
             <ul class="check-list">${H.pricing.p2.items.map((x) => `<li>${x}</li>`).join("")}</ul>
-            <a class="btn" href="${href(lang, "m8-pass")}">${H.pricing.p2.cta} <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn" href="${href(lang, "talent-id")}">${H.pricing.p2.cta} <span class="arrow" aria-hidden="true">→</span></a>
           </article>
         </div>
         <div class="funding reveal">
@@ -160,14 +160,14 @@ export function home(t, lang) {
     </section>
 
     <!-- M8 PASS -->
-    <section class="section bg-ink" id="m8-pass">
+    <section class="section bg-ink" id="talent-id">
       <div class="wrap split">
         <div class="reveal">
           <span class="kicker" style="color:#000">${H.passTeaser.kicker}</span>
           <h2 style="margin:22px 0 24px">${H.passTeaser.title}</h2>
           <p class="lead" style="margin-bottom:28px">${H.passTeaser.lead}</p>
           <ul class="pill-list">${H.passTeaser.chips.map((x) => `<li>${x}</li>`).join("")}</ul>
-          <a class="btn btn-pink" href="${href(lang, "m8-pass")}">${H.passTeaser.cta} <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-pink" href="${href(lang, "talent-id")}">${H.passTeaser.cta} <span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <div class="reveal pass-stage">${passCard(t, { name: H.hero.passName, role: H.hero.passRole, big: true })}</div>
       </div>
@@ -334,7 +334,7 @@ export function home(t, lang) {
         <p>${H.final.lead}</p>
         <div class="hero-actions">
           <a class="btn btn-dark" href="#contact" data-sujet="${c.subjects[0]}">${H.final.cta1} <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn" href="${href(lang, "m8-pass")}">${H.final.cta2}</a>
+          <a class="btn" href="${href(lang, "talent-id")}">${H.final.cta2}</a>
         </div>
       </div>
     </section>`;

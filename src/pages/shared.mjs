@@ -1,6 +1,6 @@
 // Éléments réutilisés entre les pages.
 
-// Carte M8 Pass (maquette visuelle de la carte physique)
+// Carte Talent ID (maquette visuelle de la carte physique)
 export function passCard(t, { name, role, big = false }) {
   const P = t.common.passCard;
   // motif décoratif déterministe
@@ -8,7 +8,7 @@ export function passCard(t, { name, role, big = false }) {
   return `
   <div class="m8-card${big ? " m8-card-big" : ""}" aria-hidden="true">
     <div class="m8-card-top">
-      <span class="m8-logo">M8<span>Pass</span></span>
+      <span class="m8-logo">Talent<span>ID</span></span>
       <span class="m8-chip"></span>
     </div>
     <div class="m8-card-mid">
