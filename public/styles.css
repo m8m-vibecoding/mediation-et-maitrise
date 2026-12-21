@@ -491,3 +491,197 @@ form.card-form {
 
 .nav-links .mobile-only { display: none; }
 @media (max-width: 1120px) { .menu-open .nav-links .mobile-only { display: block; } .menu-open .nav-links .mobile-only a { background: var(--ink); color: var(--paper); } }
+
+/* ==========================================================
+   v2 — parcours unique, M8 Pass, trilingue
+   ========================================================== */
+.brand-text .inf { display: inline-block; font-weight: 800; transform: translateY(1px); }
+.bg-pink { background: var(--pink); }
+
+/* Sélecteur de langue */
+.lang-switch { display: inline-flex; border: var(--border); border-radius: 999px; overflow: hidden; background: var(--paper); }
+.lang-switch a { padding: 8px 11px; font-weight: 700; font-size: 0.85rem; text-decoration: none; line-height: 1; }
+.lang-switch a + a { border-left: 2px solid var(--ink); }
+.lang-switch a:hover { background: var(--yellow); }
+.lang-switch a[aria-current="true"] { background: var(--ink); color: var(--paper); }
+
+.badge-big span { color: var(--pink); }
+
+/* Hero : mini-frise + carte M8 Pass */
+.mini-tl { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin: 14px 0 10px; }
+.mini-tl i { height: 18px; border: 2px solid var(--ink); border-radius: 4px; }
+.hero-pass { position: absolute; left: -4%; bottom: -6%; width: 74%; z-index: 3; transform: rotate(-4deg); }
+.hero-pass .m8-card { box-shadow: var(--shadow-lg); }
+.hero-pass-page { background: var(--yellow); }
+
+/* Carte M8 Pass */
+.m8-card {
+  position: relative; width: 100%; aspect-ratio: 1.586; border: var(--border); border-radius: 16px;
+  background: var(--pink); padding: 18px 20px; display: grid; grid-template-rows: auto 1fr auto auto; gap: 8px;
+  font-size: 0.85rem; color: var(--ink); overflow: hidden;
+}
+.m8-card::after {
+  content: "∞"; position: absolute; right: -10px; top: 18%; font-size: 9rem; font-weight: 800; line-height: 1;
+  color: rgba(0,0,0,0.07); pointer-events: none;
+}
+.m8-card-top { display: flex; justify-content: space-between; align-items: center; }
+.m8-logo { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.04em; }
+.m8-logo span { font-weight: 600; font-size: 0.8em; background: var(--ink); color: var(--paper); padding: 1px 7px; border-radius: 999px; margin-left: 5px; letter-spacing: 0; }
+.m8-chip { width: 38px; height: 28px; border: 2px solid var(--ink); border-radius: 6px; background: var(--yellow); }
+.m8-card-mid { display: flex; gap: 12px; align-items: center; }
+.m8-card-mid strong { display: block; font-size: 1.1rem; letter-spacing: -0.02em; }
+.m8-card-mid small { font-size: 0.82rem; }
+.m8-avatar { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--ink); background: var(--yellow); display: grid; place-items: center; font-weight: 800; }
+.m8-card-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+.m8-skills { display: flex; flex-wrap: wrap; gap: 5px; }
+.m8-skills span { font-size: 0.72rem; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 8px; background: var(--paper); }
+.m8-code { flex: none; display: grid; grid-template-columns: repeat(5, 8px); gap: 2px; padding: 4px; background: var(--paper); border: 2px solid var(--ink); border-radius: 4px; }
+.m8-code i { width: 8px; height: 8px; }
+.m8-code i.on { background: var(--ink); }
+.m8-card-foot { font-size: 0.68rem; font-weight: 600; opacity: 0.7; }
+.m8-card-big { max-width: 460px; font-size: 1rem; padding: 24px 26px; box-shadow: var(--shadow-lg); }
+.m8-card-big .m8-logo { font-size: 1.7rem; }
+.m8-card-big .m8-avatar { width: 60px; height: 60px; font-size: 1.2rem; }
+.m8-card-big .m8-card-mid strong { font-size: 1.35rem; }
+.pass-stage { display: grid; place-items: center; padding: 12px; }
+.pass-stage .m8-card { transform: rotate(-3deg); transition: transform 0.3s ease; }
+.pass-stage:hover .m8-card { transform: rotate(0deg) translate(-4px, -4px); }
+
+/* Frise 8 semaines */
+.timeline { border: var(--border); border-radius: var(--radius); background: var(--paper); padding: 20px; margin-bottom: 28px; }
+.tl-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+.tl-week { border: var(--border); border-radius: 6px; height: 64px; display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; }
+.tl-labels { margin-top: 12px; }
+.tl-label { border-top: 3px solid var(--ink); padding-top: 8px; font-size: 0.98rem; }
+
+/* Volets */
+.volets { display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 24px; align-items: stretch; }
+.volet { border: var(--border); border-radius: var(--radius); background: var(--paper); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.15s, box-shadow 0.15s; }
+.volet:hover { transform: translate(-4px, -4px); box-shadow: var(--shadow-lg); }
+.volet-head { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 22px; border-bottom: var(--border); }
+.volet-head .tag { margin-left: auto; }
+.volet-num { width: 52px; height: 52px; flex: none; border: var(--border); border-radius: 50%; background: var(--paper); display: grid; place-items: center; font-weight: 800; font-size: 1.4rem; }
+.volet-weeks { font-size: 0.9rem; font-weight: 700; }
+.volet-head h3 { font-size: 1.4rem; margin-top: 2px; }
+.volet-body { padding: 22px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.volet-body > p { color: var(--muted); font-size: 1.02rem; }
+.volet-body .check-list { font-size: 1rem; gap: 10px; }
+.volet-body .check-list li { align-items: flex-start; }
+.volet-outcome { margin-top: auto; border-top: 2px dashed var(--ink); padding-top: 14px; font-size: 1rem; }
+.volet-big .volet-head { padding: 26px 24px; }
+
+.included { margin-top: 28px; border: var(--border); border-radius: var(--radius); background: var(--ink); color: var(--paper); padding: 28px 30px; }
+.included h3 { color: var(--yellow); font-size: 1.2rem; margin-bottom: 18px; }
+.included ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.included li { display: grid; gap: 4px; font-size: 0.98rem; color: #d9d9d3; }
+.included li strong { color: var(--paper); font-size: 1.1rem; }
+
+/* Tarifs */
+.pricing { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: stretch; }
+.plan { position: relative; border: var(--border); border-radius: var(--radius); background: var(--paper); padding: 34px; display: flex; flex-direction: column; gap: 16px; }
+.plan-main { box-shadow: var(--shadow-lg); }
+.plan-badge { align-self: flex-start; }
+.plan-main .plan-badge { background: var(--pink); }
+.plan h3 { font-size: 1.6rem; }
+.price { font-size: clamp(3.4rem, 6vw, 5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+.plan > p { color: var(--muted); font-size: 1.05rem; }
+.plan .check-list { font-size: 1rem; }
+.plan .btn { align-self: flex-start; margin-top: auto; }
+.funding { margin-top: 24px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; border: var(--border); border-radius: var(--radius); background: var(--paper); padding: 22px 26px; }
+.funding-ico { width: 56px; height: 56px; border: var(--border); border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-weight: 800; font-size: 1.5rem; }
+.funding p { font-size: 1.05rem; }
+
+/* Pastilles */
+.pill-list { list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pill-list li { border: 2px solid var(--paper); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 0.95rem; }
+
+/* Soutenir */
+.support-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.funds { border: var(--border); border-radius: var(--radius); background: var(--ink); color: var(--paper); padding: 32px; }
+.funds h3 { font-size: 1.5rem; color: var(--yellow); margin-bottom: 8px; }
+.funds .check-list { font-size: 1.02rem; gap: 14px; margin-top: 16px; }
+.funds .check-list li { align-items: flex-start; }
+
+/* Page M8 Pass : blocs */
+.blocks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.block { border: var(--border); border-radius: var(--radius); background: var(--paper); padding: 24px; display: grid; gap: 10px; align-content: start; transition: transform 0.15s, box-shadow 0.15s; }
+.block:hover { transform: translate(-4px, -4px); box-shadow: var(--shadow); }
+.block-dot { width: 28px; height: 28px; border: var(--border); border-radius: 50%; }
+.block h3 { font-size: 1.2rem; }
+.block p { color: var(--muted); font-size: 0.98rem; }
+.examples { margin-top: 28px; border: var(--border); border-radius: var(--radius); background: var(--cream); padding: 28px; }
+.examples h3 { font-size: 1.2rem; margin-bottom: 18px; }
+.example-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.example { display: grid; gap: 10px; align-content: start; }
+.example .m8-skills span { font-size: 0.85rem; padding: 4px 10px; }
+
+/* Deux interfaces (maquettes) */
+.views { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.view { display: grid; gap: 20px; align-content: start; }
+.view-label { display: grid; gap: 10px; }
+.view-label .tag { justify-self: start; }
+.view-label h3 { font-size: 1.6rem; }
+.view-label p { font-size: 1.02rem; }
+.mock { border: var(--border); border-radius: 10px; background: var(--paper); overflow: hidden; box-shadow: var(--shadow-lg); }
+.mock-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: var(--border); background: var(--cream); font-size: 0.8rem; font-weight: 600; }
+.mock-bar i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--paper); }
+.mock-bar i:nth-child(1) { background: var(--orange); }
+.mock-bar i:nth-child(2) { background: var(--yellow); }
+.mock-bar i:nth-child(3) { background: var(--lime); }
+.mock-bar span { margin-left: 8px; color: var(--muted); }
+.mock-body { padding: 20px; display: grid; gap: 14px; }
+.mock-profile { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mock-profile strong { display: block; font-size: 1.15rem; }
+.mock-profile small { color: var(--muted); }
+.mock-badge { margin-left: auto; font-size: 0.75rem; font-weight: 700; background: var(--lime); border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px; }
+.mock-summary { font-size: 0.92rem; color: var(--muted); }
+.mock-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.mock-tabs span { font-size: 0.8rem; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 6px; padding: 4px 10px; }
+.mock-tabs span.on { background: var(--ink); color: var(--paper); }
+.mock-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mock-gallery i { aspect-ratio: 4 / 3; border: 2px solid var(--ink); border-radius: 6px; }
+.mock-field { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; border: 2px solid var(--ink); border-radius: 8px; padding: 12px 14px; }
+.mock-field span { grid-column: 1; font-weight: 700; font-size: 0.92rem; }
+.mock-field em { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; font-size: 0.78rem; font-weight: 700; background: var(--yellow); border: 1.5px solid var(--ink); border-radius: 6px; padding: 4px 10px; }
+.mock-line { grid-column: 1; height: 8px; border-radius: 4px; background: #ddd; width: 85%; }
+.mock-line.short { width: 55%; }
+.mock-progress { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 700; }
+.mock-progress .progress { margin: 0; }
+
+/* Responsive v2 */
+@media (max-width: 1080px) {
+  .volets { grid-template-columns: 1fr; }
+  .blocks { grid-template-columns: repeat(2, 1fr); }
+  .example-grid { grid-template-columns: repeat(2, 1fr); }
+  .included ul { grid-template-columns: repeat(2, 1fr); }
+  .support-grid { grid-template-columns: 1fr 1fr; }
+  .funds { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .pricing, .views { grid-template-columns: 1fr; }
+  .hero-pass { width: 70%; left: 0; }
+}
+@media (max-width: 620px) {
+  .tl-row { gap: 4px; }
+  .tl-week { height: 44px; font-size: 0.85rem; }
+  .tl-label { font-size: 0.78rem; }
+  .blocks, .example-grid, .included ul, .support-grid { grid-template-columns: 1fr; }
+  .lang-switch a { padding: 8px 8px; }
+  .m8-card { font-size: 0.78rem; padding: 14px 16px; }
+  .m8-card-big .m8-logo { font-size: 1.3rem; }
+  .m8-card-big .m8-avatar { width: 44px; height: 44px; }
+  .plan { padding: 24px; }
+  .funding { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .nav { gap: 8px; }
+  .nav-cta { gap: 8px; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 40px; height: 40px; font-size: 0.8rem; }
+  .brand-text strong { font-size: 0.95rem; }
+  .lang-switch a { padding: 7px 6px; font-size: 0.72rem; }
+  .menu-toggle { width: 42px; height: 42px; }
+}
+@media (max-width: 360px) { .brand-text { display: none; } }
+.split > *, .section-head > *, .about-grid > *, .contact-grid > *, .hero-inner > * { min-width: 0; }
+h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
