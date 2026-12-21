@@ -1,6 +1,6 @@
 // Gabarit commun : <head>, en-tête, pied de page.
-export const SITE_URL = "https://mediation-et-maitrise.vercel.app";
-export const CONTACT_EMAIL = "contact@m8m-asbl.be";
+export const SITE_URL = "https://www.m8masbl.com";
+export const CONTACT_EMAIL = "contact@m8masbl.com";
 export const LANGS = ["fr", "en", "nl"];
 
 export const base = (lang) => (lang === "fr" ? "" : `/${lang}`);
