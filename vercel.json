@@ -1,11 +1,11 @@
 {
   "buildCommand": "node build.mjs",
   "outputDirectory": "dist",
-  "installCommand": "",
   "framework": null,
   "redirects": [
     { "source": "/m8-pass", "destination": "/talent-id/", "permanent": true },
     { "source": "/m8-pass/", "destination": "/talent-id/", "permanent": true },
-    { "source": "/:lang(en|nl)/m8-pass/?", "destination": "/:lang/talent-id/", "permanent": true }
+    { "source": "/en/m8-pass/", "destination": "/en/talent-id/", "permanent": true },
+    { "source": "/nl/m8-pass/", "destination": "/nl/talent-id/", "permanent": true }
   ]
 }
